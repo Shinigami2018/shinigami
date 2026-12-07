@@ -1,26 +1,33 @@
 import type { Metadata } from "next";
-import { Inter, Share_Tech_Mono } from "next/font/google";
+import { Inter, Source_Serif_4, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const shareTechMono = Share_Tech_Mono({
-  variable: "--font-share-tech-mono",
-  weight: "400",
+const sourceSerif4 = Source_Serif_4({
+  variable: "--font-source-serif-4",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "THE_VAULT // SAMEEN ABRAR",
-  description: "Personal archive and technical portfolio by Sameen Abrar.",
+  title: "Sameen Abrar",
+  description:
+    "Sameen Abrar — Creative technologist, computer science student at MIST, and aspiring cybersecurity engineer.",
 };
-
-import { ConnectionStatus } from "@/components/layout/ConnectionStatus";
-import { DynamicBackground } from "@/components/layout/DynamicBackground";
-import { Footer } from "@/components/layout/Footer";
 
 export default function RootLayout({
   children,
@@ -30,19 +37,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${shareTechMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${sourceSerif4.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex text-archive-text bg-transparent scanlines relative">
-        <DynamicBackground />
-        <div className="flex w-full min-h-screen">
-          <div className="flex-1 flex flex-col relative">
-            <main className="flex-1 px-4 sm:px-8 lg:px-20 py-8 sm:py-12 md:py-16">{children}</main>
-            <Footer />
-          </div>
-        </div>
-        
-        {/* Fixed Connection Status */}
-        <ConnectionStatus />
+      <body className="min-h-full flex flex-col bg-canvas text-ink font-serif antialiased">
+        <Header />
+        <main className="flex-1 w-full">{children}</main>
+        <Footer />
       </body>
     </html>
   );

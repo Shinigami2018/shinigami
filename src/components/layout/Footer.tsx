@@ -1,18 +1,49 @@
+const FOOTER_LINKS = [
+  { label: "Stories", href: "https://sites.google.com/view/stories-by-sameen" },
+  { label: "GitHub", href: "https://github.com/Shinigami2018" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sameen-abrar" },
+  { label: "YouTube", href: "https://www.youtube.com/@samonhunt2018" },
+  { label: "Instagram", href: "https://www.instagram.com/apurbo2018/" },
+  {
+    label: "Email",
+    href: "https://mail.google.com/mail/?view=cm&to=sameenabrar121@gmail.com&su=Portfolio%20Inquiry",
+  },
+];
+
 export function Footer() {
   return (
-    <footer className="pt-16 pb-8 border-t border-archive-border flex flex-col items-center justify-center text-center mt-8 relative">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-[1px] bg-archive-cyan"></div>
-      <div className="font-mono text-archive-cyan font-bold tracking-[0.3em] text-sm mb-8">THE_VAULT</div>
-      <div className="flex flex-wrap justify-center gap-6 md:gap-10 font-mono text-xs text-archive-mute mb-8 tracking-widest uppercase">
-        <a href="https://github.com/Shinigami2018" target="_blank" rel="noopener noreferrer" className="hover:text-archive-text hover:underline underline-offset-4 transition-all">GITHUB</a>
-        <a href="https://www.linkedin.com/in/sameen-abrar" target="_blank" rel="noopener noreferrer" className="hover:text-archive-text hover:underline underline-offset-4 transition-all">LINKEDIN</a>
-        <a href="https://www.youtube.com/@samonhunt2018" target="_blank" rel="noopener noreferrer" className="hover:text-archive-text hover:underline underline-offset-4 transition-all">YOUTUBE</a>
-        <a href="https://www.instagram.com/apurbo2018/" target="_blank" rel="noopener noreferrer" className="hover:text-archive-text hover:underline underline-offset-4 transition-all">INSTAGRAM</a>
-        <a href="https://mail.google.com/mail/?view=cm&to=sameenabrar121@gmail.com&su=Portfolio%20Inquiry" target="_blank" rel="noopener noreferrer" className="hover:text-archive-text hover:underline underline-offset-4 transition-all">CONTACT</a>
-      </div>
-      <div className="font-mono text-[10px] text-archive-mute/50 tracking-[0.2em]">
-        © 2026 THE_VAULT // shinigami
+    <footer className="w-full bg-surface-deep text-ink border-t border-hairline">
+      <div className="max-w-[1160px] mx-auto px-5 sm:px-8 py-16 md:py-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10 border-b border-hairline">
+          <div>
+            <div className="font-serif font-medium text-xl tracking-[-0.01em] text-ink">
+              Sameen Abrar
+            </div>
+            <p className="font-serif italic text-base text-ink-muted mt-1">
+              Curiosity, craft, and security — written and built in Dhaka.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-x-7 gap-y-3 font-sans text-sm font-medium">
+            {FOOTER_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ink-secondary underline underline-offset-4 decoration-hairline hover:text-accent hover:decoration-accent transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs tracking-[0.04em] text-ink-muted">
+          <span>© 2026 Sameen Abrar</span>
+          <span>Dhaka, Bangladesh</span>
+        </div>
       </div>
     </footer>
-  )
+  );
 }
