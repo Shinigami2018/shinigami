@@ -63,7 +63,7 @@ const TRANSMISSION_LINKS = [
   },
   {
     id: "contact",
-    label: "DIRECT_TRANSMISSION",
+    label: "EMAIL",
     identifier: "sameenabrar121@gmail.com",
     description: "Direct email terminal for project inquiries, technical collaboration, speaking, and consulting.",
     href: "https://mail.google.com/mail/?view=cm&to=sameenabrar121@gmail.com&su=Portfolio%20Inquiry",
