@@ -13,10 +13,10 @@
   --color-ink-secondary: #c2bbb0;
   --color-ink-muted: #9e978c;
 
-  /* Single restrained accent — burnished terracotta */
-  --color-accent: #d4845a;
-  --color-accent-hover: #e29a73;
-  --color-accent-tint: rgba(212, 132, 90, 0.12);
+  /* Single restrained accent — botanical sage moss */
+  --color-accent: #8fa88b;
+  --color-accent-hover: #a5bca1;
+  --color-accent-tint: rgba(143, 168, 139, 0.13);
 
   /* Quiet architectural hairlines */
   --color-hairline: rgba(235, 230, 220, 0.10);
@@ -72,4 +72,26 @@ button:focus-visible {
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-surface-hover);
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+.celestial-star {
+  animation: star-twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celestial-star {
+    animation: none;
+    opacity: 0.55;
+  }
 }

@@ -12,45 +12,6 @@ const STORIES_HREF = "https://sites.google.com/view/stories-by-sameen";
 const FOCUS_AREAS = [
   {
     index: "01",
-    title: "Writing & Storytelling",
-    featured: true,
-    href: STORIES_HREF,
-    linkLabel: "Read Stories By Sameen",
-    tagline: "“Everything has a story.”",
-    icon: (
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 19l7-7 3 3-7 7-3-3z" />
-        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-        <path d="M2 2l7.586 7.586" />
-        <circle cx="11" cy="11" r="2" />
-      </svg>
-    ),
-    body: (
-      <>
-        Author of{" "}
-        <span className="text-ink font-medium">Stories By Sameen</span> — a
-        personal archive of over two dozen short stories, essays, and indie
-        short films. Most of my fiction leans into{" "}
-        <span className="text-ink font-medium">
-          bittersweet romantic tragedies
-        </span>{" "}
-        and quiet, off-beat reflections, with occasional detours into sci-fi,
-        mystery, and psychological horror.
-      </>
-    ),
-  },
-  {
-    index: "02",
     title: "Cybersecurity & OSINT",
     icon: (
       <svg
@@ -81,7 +42,7 @@ const FOCUS_AREAS = [
     ),
   },
   {
-    index: "03",
+    index: "02",
     title: "Space Robotics",
     icon: (
       <svg
@@ -116,7 +77,7 @@ const FOCUS_AREAS = [
     ),
   },
   {
-    index: "04",
+    index: "03",
     title: "Computer Science",
     icon: (
       <svg
@@ -156,7 +117,7 @@ const FOCUS_AREAS = [
     ),
   },
   {
-    index: "05",
+    index: "04",
     title: "Software & Craft",
     icon: (
       <svg
@@ -185,6 +146,43 @@ const FOCUS_AREAS = [
         </span>{" "}
         (MySQL, MongoDB, OracleDB) — caring as much about clarity and feel as
         the architecture beneath.
+      </>
+    ),
+  },
+  {
+    index: "05",
+    title: "Writing & Storytelling",
+    featured: true,
+    tagline: "“Everything has a story.”",
+    icon: (
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19l7-7 3 3-7 7-3-3z" />
+        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+        <path d="M2 2l7.586 7.586" />
+        <circle cx="11" cy="11" r="2" />
+      </svg>
+    ),
+    body: (
+      <>
+        Author of{" "}
+        <span className="text-ink font-medium">Stories By Sameen</span> — a
+        personal archive of over two dozen short stories, essays, and indie
+        short films. Most of my fiction leans into{" "}
+        <span className="text-ink font-medium">
+          bittersweet romantic tragedies
+        </span>{" "}
+        and quiet, off-beat reflections, with occasional detours into sci-fi,
+        mystery, and psychological horror.
       </>
     ),
   },
@@ -462,20 +460,11 @@ export default function Home() {
                         </p>
                       </div>
 
-                      {area.href && area.linkLabel ? (
-                        <div className="mt-6 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                      {area.tagline ? (
+                        <div className="mt-5 pt-4 border-t border-hairline">
                           <span className="font-serif italic text-sm text-ink-muted">
                             {area.tagline}
                           </span>
-                          <a
-                            href={area.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 font-sans text-sm font-medium text-ink underline underline-offset-4 decoration-hairline hover:text-accent hover:decoration-accent transition-colors"
-                          >
-                            <span>{area.linkLabel}</span>
-                            <span aria-hidden="true">↗</span>
-                          </a>
                         </div>
                       ) : null}
                     </article>

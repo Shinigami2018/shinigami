@@ -125,9 +125,9 @@ export function DynamicBackground({
       b: 220,
     });
     const accentRgb = parseHexToRgb(styles.getPropertyValue("--color-accent"), {
-      r: 212,
-      g: 132,
-      b: 90,
+      r: 143,
+      g: 168,
+      b: 139,
     });
 
     const reducedMotionQuery = window.matchMedia(
