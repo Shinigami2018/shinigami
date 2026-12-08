@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="tile">
+      <rect x="2" y="2" width="60" height="60" rx="14" />
+    </clipPath>
+  </defs>
+
+  <!-- Warm charcoal tile -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1c1b19" />
+
+  <!-- Subtle topographic contour echoes -->
+  <g clip-path="url(#tile)" fill="none" stroke="#ebe6dc" stroke-opacity="0.09" stroke-width="1.2">
+    <path d="M -8 18 C 10 8, 28 24, 52 10 C 60 5, 68 8, 74 12" />
+    <path d="M -6 52 C 12 42, 34 58, 56 44 C 62 40, 68 42, 72 46" />
+  </g>
+
+  <!-- Hairline editorial border -->
+  <rect
+    x="2.75"
+    y="2.75"
+    width="58.5"
+    height="58.5"
+    rx="13.25"
+    fill="none"
+    stroke="#ebe6dc"
+    stroke-opacity="0.16"
+    stroke-width="1.5"
+  />
+
+  <!-- Warm parchment serif S -->
+  <text
+    x="28"
+    y="45"
+    text-anchor="middle"
+    fill="#ebe6dc"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="40"
+    font-weight="500"
+  >S</text>
+
+  <!-- Single botanical sage punctuation dot -->
+  <circle cx="46.5" cy="41.5" r="4.2" fill="#8fa88b" />
+</svg>

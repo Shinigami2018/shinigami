@@ -1,54 +1,51 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
-const words = [
-  "CS_MAJOR.",
-  "DEVELOPER.",
-  "POLYMATH.",
-  "VISIONARY."
+const facets = [
+  "Short fiction, cinematography & software",
+  "Computer science at MIST",
+  "Open-source intelligence & defense",
+  "Autonomous systems & space robotics",
 ];
 
 export function HeroText() {
   const [index, setIndex] = useState(0);
-  const [isGlitching, setIsGlitching] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    // Stop rotation after the array is fully traversed once
-    if (index >= words.length - 1) return;
+    const interval = setInterval(() => {
+      setIndex((prev) => (prev + 1) % facets.length);
+    }, 3200);
 
-    // Add exactly 2.5s of extra delay for the *very first* word ONLY if the browser tab just hard-loaded 
-    // This perfectly compensates for the time spent behind the Terminal Loading Screen!
-    const isFirstHardLoad = index === 0 && typeof window !== "undefined" && performance.now() < 3000;
-    const delay = isFirstHardLoad ? 5100 : 2500;
-
-    const timeout = setTimeout(() => {
-      setIsGlitching(true); // Start glitch transition
-      
-      // Swap the word while rapidly glitching
-      setTimeout(() => {
-        setIndex((prev) => prev + 1);
-        
-        // Finalize glitch and settle on new word
-        setTimeout(() => {
-           setIsGlitching(false);
-        }, 150);
-      }, 200); 
-    }, delay);
-
-    return () => clearTimeout(timeout);
-  }, [index]);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[120px] sm:min-h-[140px] md:min-h-[180px] mb-4 w-full">
-      <h1 className="text-2xl sm:text-4xl md:text-5xl font-light tracking-[0.18em] sm:tracking-[0.25em] uppercase text-archive-mute mb-2 md:mb-4 text-center">
-        SAMEEN ABRAR
-      </h1>
-      <h2 
-        className={`text-4xl sm:text-6xl md:text-8xl font-bold tracking-tight uppercase text-transparent bg-clip-text bg-gradient-to-r from-white via-archive-cyan to-[#00aaff] italic filter drop-shadow-[0_0_20px_rgba(0,240,255,0.3)] text-center ${isGlitching ? 'glitch-effect opacity-80' : 'opacity-100 transition-opacity duration-300'}`}
-      >
-        {words[index]}
-      </h2>
-    </div>
+    <span
+      className="inline-flex items-center font-serif italic text-base sm:text-lg text-ink min-h-[1.6em]"
+      aria-live="polite"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={facets[index]}
+          initial={
+            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }
+          }
+          animate={{ opacity: 1, y: 0 }}
+          exit={
+            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }
+          }
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.25, ease: "easeOut" }
+          }
+        >
+          {facets[index]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
   );
 }

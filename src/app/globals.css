@@ -1,98 +1,97 @@
 @import "tailwindcss";
 
 @theme {
-  --color-archive-cyan: #00f0ff;
-  --color-archive-black: #05070a;
-  --color-archive-gray: #0d131a;
-  --color-archive-border: #1a2533;
-  --color-archive-text: #f0f6ff;
-  --color-archive-mute: #8b9eb5;
+  /* Dimmer warm charcoal surfaces — dark without pure black */
+  --color-canvas: #1c1b19;
+  --color-surface: #242320;
+  --color-surface-raised: #2c2a26;
+  --color-surface-hover: #32302b;
+  --color-surface-deep: #171614;
 
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-share-tech-mono);
+  /* Soft warm parchment inks — zero glare */
+  --color-ink: #ebe6dc;
+  --color-ink-secondary: #c2bbb0;
+  --color-ink-muted: #9e978c;
+
+  /* Single restrained accent — botanical sage moss */
+  --color-accent: #8fa88b;
+  --color-accent-hover: #a5bca1;
+  --color-accent-tint: rgba(143, 168, 139, 0.13);
+
+  /* Quiet architectural hairlines */
+  --color-hairline: rgba(235, 230, 220, 0.10);
+  --color-hairline-strong: rgba(235, 230, 220, 0.18);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif-4), Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
-  font-size: 110%;
+  font-size: 100%;
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
-:root {
-  --background: var(--color-archive-black);
-  --foreground: var(--color-archive-text);
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), sans-serif;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.6;
   overflow-x: hidden;
 }
 
-/* Custom Scrollbar */
+::selection {
+  background-color: var(--color-accent-tint);
+  color: var(--color-ink);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Quiet editorial scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: var(--color-archive-black);
+  background: var(--color-surface-deep);
 }
+
 ::-webkit-scrollbar-thumb {
-  background: var(--color-archive-cyan);
+  background: var(--color-surface-hover);
 }
 
-/* Scanline Overlay */
-.scanlines::before {
-  content: " ";
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(255,255,255,0),
-    rgba(255,255,255,0) 50%,
-    rgba(0, 0, 0, 0.1) 50%,
-    rgba(0, 0, 0, 0.1)
-  );
-  background-size: 100% 4px;
-  z-index: 50;
-  pointer-events: none;
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.82;
+  }
 }
 
-/* Glowing Border utility wrapper for cards */
-.glow-border {
-  position: relative;
-}
-.glow-border::before, .glow-border::after {
-  content: "";
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border-color: var(--color-archive-cyan);
-  pointer-events: none;
-}
-.glow-border-tl::before {
-  top: -2px; left: -2px;
-  border-top: 2px solid var(--color-archive-cyan);
-  border-left: 2px solid var(--color-archive-cyan);
-}
-.glow-border-br::after {
-  bottom: -2px; right: -2px;
-  border-bottom: 2px solid var(--color-archive-cyan);
-  border-right: 2px solid var(--color-archive-cyan);
+.celestial-star {
+  animation: star-twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
 }
 
-/* Professional Glitch Animation */
-@keyframes glitch-anim {
-  0% { clip-path: inset(20% 0 30% 0); transform: translate(-2px, 0); opacity: 0.9; filter: blur(0px); }
-  20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, 0); opacity: 1; filter: drop-shadow(0 0 5px var(--color-archive-cyan)); }
-  40% { clip-path: inset(40% 0 50% 0); transform: translate(-1px, 0); opacity: 0.8; filter: blur(1px); }
-  60% { clip-path: inset(80% 0 5% 0); transform: translate(1px, 0); opacity: 1; filter: blur(0px); }
-  80% { clip-path: inset(10% 0 60% 0); transform: translate(-2px, 0); opacity: 0.9; filter: drop-shadow(0 0 5px rgba(255,255,255,0.8)); }
-  100% { clip-path: inset(30% 0 20% 0); transform: translate(0); opacity: 1; filter: blur(0px); }
-}
-
-.glitch-effect {
-  animation: glitch-anim 0.12s linear infinite;
-  text-shadow: 2px 0 var(--color-archive-cyan);
+@media (prefers-reduced-motion: reduce) {
+  .celestial-star {
+    animation: none;
+    opacity: 0.55;
+  }
 }
