@@ -9,8 +9,8 @@ const CONTACT_HREF =
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 w-full bg-canvas border-b border-hairline">
-      <div className="max-w-[1160px] mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 w-full bg-black/75 backdrop-blur-md">
+      <div className="max-w-[88rem] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12 h-16 flex items-center justify-between gap-4">
         <a
           href="#top"
           className="font-serif font-medium text-lg leading-none text-ink hover:opacity-80 transition-opacity duration-150 shrink-0"

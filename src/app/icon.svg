@@ -6,7 +6,7 @@
   </defs>
 
   <!-- Deep space engraving tile -->
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#080808" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#000000" />
 
   <!-- Subtle tilted orbital ring echo -->
   <g clip-path="url(#tile)" fill="none" stroke="#f2f0ea" stroke-opacity="0.14" stroke-width="1.2">

@@ -341,14 +341,14 @@ export default function Home() {
         {/* Reading scrim: bottom-up on mobile (below the planet), left-column on desktop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#080808_0%,rgba(8,8,8,0.92)_46%,rgba(8,8,8,0.45)_64%,transparent_78%)] md:bg-[radial-gradient(ellipse_62%_82%_at_22%_50%,rgba(8,8,8,0.78)_0%,rgba(8,8,8,0.34)_56%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#000000_0%,rgba(0,0,0,0.92)_46%,rgba(0,0,0,0.45)_64%,transparent_78%)] md:bg-[radial-gradient(ellipse_56%_82%_at_20%_50%,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0.34)_56%,transparent_100%)]"
         />
 
-        <div className="pointer-events-none relative h-full max-w-[1160px] mx-auto px-6 sm:px-8 pt-[clamp(196px,26svh,260px)] pb-5 md:py-14 flex flex-col justify-between">
-          <div className="md:my-auto max-w-xl">
+        <div className="pointer-events-none relative h-full max-w-[88rem] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12 pt-[clamp(196px,26svh,260px)] pb-5 md:pt-6 md:pb-6 lg:pt-8 lg:pb-8 flex flex-col justify-between">
+          <div className="md:my-auto max-w-xl md:max-w-[46%] xl:max-w-[48%]">
             <div
               data-shatter
-              className="w-fit font-mono text-xs text-ink-muted mb-4 md:mb-6 flex flex-col sm:flex-row sm:items-center gap-y-1 sm:gap-x-2"
+              className="w-fit font-mono text-xs text-ink-muted mb-3 md:mb-4 flex flex-col sm:flex-row sm:items-center gap-y-1 sm:gap-x-2"
             >
               <span className="text-ink-secondary sm:text-ink-muted">
                 Sameen Abrar
@@ -364,54 +364,55 @@ export default function Home() {
 
             <h1
               data-shatter
-              className="w-fit font-sans font-semibold text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.06] tracking-[-0.025em] text-ink"
+              className="w-fit font-sans font-semibold text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.05] tracking-[-0.025em] text-ink"
             >
               Building with curiosity
             </h1>
 
-            <p className="mt-3 md:mt-4 font-serif font-normal text-[clamp(1.25rem,2.3vw,1.75rem)] leading-[1.32] text-ink-secondary max-w-lg">
+            <p className="mt-3 md:mt-4 font-serif font-normal text-[clamp(1.25rem,1.75vw,1.65rem)] leading-[1.32] text-ink-secondary max-w-xl">
               Studying computer science at MIST, and working toward a future in{" "}
               <span className="text-ink">cybersecurity</span>
             </p>
 
-            <p className="mt-4 md:mt-6 max-w-md font-serif text-base sm:text-lg leading-[1.6] text-ink-secondary">
+            <p className="mt-3 md:mt-4 max-w-lg font-serif text-base sm:text-lg leading-[1.58] text-ink-secondary">
               Between software engineering, open-source intelligence, and Mars
               rover robotics, I enjoy making thoughtful work where craft,
               systems thinking, and security meet.
             </p>
 
-            <div className="pointer-events-auto mt-6 md:mt-8 flex flex-wrap items-center gap-4 w-fit">
+            <div className="pointer-events-auto mt-5 md:mt-6 flex flex-wrap items-center gap-4 w-fit">
               <a
                 href="#about"
                 className="inline-flex items-center justify-center h-11 rounded-lg bg-ink text-canvas font-sans text-sm font-medium px-5 hover:bg-ink/85 active:scale-[0.98] transition-[background-color,color,transform] duration-150"
               >
                 Read my story
               </a>
-              <a
-                href={EMAIL_HREF}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center h-11 rounded-lg bg-surface/90 border border-hairline-strong shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-ink font-sans text-sm font-medium px-5 hover:border-ink hover:bg-surface-raised active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150"
-              >
-                Write an email
-              </a>
             </div>
           </div>
 
-          <div className="font-mono text-xs text-ink-muted">
-            Drag a rock or fling the belt
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <span className="font-mono text-xs text-ink-muted">
+              Drag a rock or fling the belt
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-md border border-hairline bg-surface/60 px-2.5 py-1 font-mono text-[0.6875rem] text-ink-muted">
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-ink/70 shrink-0"
+                aria-hidden="true"
+              />
+              <span>Still being crafted</span>
+            </span>
           </div>
         </div>
       </HeroPlanet>
 
-      {/* About Section — Monochrome Engraving Surface */}
+      {/* About Section — Floating in Space */}
       <section
         id="about"
-        className="w-full bg-surface border-y border-hairline scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-28"
+        className="w-full bg-transparent scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-32"
       >
-        <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <FadeUp className="lg:col-span-4 lg:sticky lg:top-24 w-full">
+        <div className="max-w-[88rem] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-12 items-start">
+            <FadeUp className="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24 w-full">
               <div className="group max-w-[340px] lg:max-w-none w-full aspect-square relative overflow-hidden rounded-xl border border-hairline bg-surface-raised">
                 <Image
                   src={aboutMePhoto}
@@ -431,7 +432,7 @@ export default function Home() {
               </div>
             </FadeUp>
 
-            <div className="lg:col-span-8 flex flex-col">
+            <div className="lg:col-span-8 xl:col-span-9 flex flex-col">
               <FadeUp>
                 <div className="font-mono text-xs text-ink-muted mb-3">
                   About
@@ -456,11 +457,11 @@ export default function Home() {
                       area.featured ? "sm:col-span-2 h-full" : "h-full"
                     }
                   >
-                    <article className="h-full rounded-xl border border-hairline bg-surface-raised p-6 flex flex-col justify-between">
+                    <article className="h-full rounded-xl border border-hairline bg-black/70 backdrop-blur-[2px] p-6 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-hairline">
                           <div className="flex items-center gap-2 min-w-0">
-                            <span className="text-ink-muted shrink-0">
+                            <span className="text-ink-muted shrink-0 [&>svg]:w-4 [&>svg]:h-4">
                               {area.icon}
                             </span>
                             <h3 className="font-sans font-medium text-base text-ink">
@@ -492,12 +493,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Education Section — Deep Space Engraving Ledger */}
+      {/* Education Section — Floating Space Ledger */}
       <section
         id="education"
-        className="w-full bg-surface-deep scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-28"
+        className="w-full bg-transparent scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-32"
       >
-        <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
+        <div className="max-w-[88rem] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
           <FadeUp>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
               <div>
@@ -551,12 +552,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Elsewhere / Connect Section — Calm Monochrome Canvas */}
+      {/* Elsewhere / Connect Section — Floating in Space */}
       <section
         id="links"
-        className="w-full bg-canvas border-t border-hairline scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-28"
+        className="w-full bg-transparent scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-32"
       >
-        <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
+        <div className="max-w-[88rem] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12">
           <FadeUp>
             <div className="mb-12 max-w-2xl">
               <div className="font-mono text-xs text-ink-muted mb-3">
@@ -568,51 +569,46 @@ export default function Home() {
             </div>
           </FadeUp>
 
-          {/* Direct Email Invitation */}
-          <FadeUp>
-            <div className="rounded-xl border border-hairline bg-surface p-6 sm:p-8 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="max-w-xl">
-                <div className="font-mono text-xs text-ink-muted mb-2">
-                  Direct note
+          {/* Primary Destinations — Direct Email + Stories By Sameen */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+            <FadeUp className="lg:col-span-7 h-full">
+              <div className="h-full rounded-xl border border-hairline bg-black/70 backdrop-blur-[2px] p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="max-w-xl">
+                  <div className="font-mono text-xs text-ink-muted mb-2">
+                    Direct note
+                  </div>
+                  <p className="font-serif text-xl sm:text-2xl leading-snug text-ink">
+                    Always glad to talk about cybersecurity, creative side
+                    projects, robotics, speaking, or collaborations.
+                  </p>
+                  <p className="font-mono text-xs text-ink-muted mt-3 break-words">
+                    sameenabrar121@gmail.com
+                  </p>
                 </div>
-                <p className="font-serif text-xl sm:text-2xl leading-snug text-ink">
-                  Always glad to talk about cybersecurity, creative side
-                  projects, robotics, speaking, or collaborations.
-                </p>
-                <p className="font-mono text-xs text-ink-muted mt-3 break-words">
-                  sameenabrar121@gmail.com
-                </p>
+                <a
+                  href={EMAIL_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 h-11 rounded-lg bg-ink text-canvas font-sans text-sm font-medium px-5 hover:bg-ink/85 active:scale-[0.98] transition-[background-color,color,transform] duration-150 shrink-0 self-start"
+                >
+                  <span>Write an email</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </div>
-              <a
-                href={EMAIL_HREF}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 h-11 rounded-lg bg-ink text-canvas font-sans text-sm font-medium px-5 hover:bg-ink/85 active:scale-[0.98] transition-[background-color,color,transform] duration-150 shrink-0 self-start lg:self-center"
-              >
-                <span>Write an email</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </FadeUp>
+            </FadeUp>
 
-          {/* Social & Creative Links */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {SOCIAL_LINKS.map((link, idx) => (
-              <FadeUp
-                key={link.id}
-                delay={idx * 0.04}
-                className={link.featured ? "md:col-span-2 h-full" : "h-full"}
-              >
+            {SOCIAL_LINKS.filter((link) => link.featured).map((link) => (
+              <FadeUp key={link.id} delay={0.04} className="lg:col-span-5 h-full">
                 <a
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group h-full rounded-xl border border-hairline bg-surface hover:bg-surface-raised hover:border-hairline-strong transition-[background-color,border-color] duration-150 p-6 flex flex-col justify-between"
+                  className="group h-full rounded-xl border border-hairline bg-black/70 backdrop-blur-[2px] hover:bg-surface-raised/85 hover:border-hairline-strong transition-[background-color,border-color] duration-150 p-6 sm:p-8 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="w-10 h-10 rounded-lg bg-surface-raised border border-hairline text-ink-secondary group-hover:text-ink transition-colors duration-150 flex items-center justify-center shrink-0">
+                        <span className="w-10 h-10 rounded-lg bg-surface-raised border border-hairline text-ink-secondary group-hover:text-ink transition-colors duration-150 flex items-center justify-center shrink-0 [&>svg]:w-[1.125rem] [&>svg]:h-[1.125rem]">
                           {link.icon}
                         </span>
                         <div className="min-w-0">
@@ -632,7 +628,49 @@ export default function Home() {
                       </span>
                     </div>
 
-                    <p className="font-serif text-base sm:text-lg leading-[1.6] text-ink-secondary mt-4">
+                    <p className="font-serif text-base sm:text-lg leading-[1.6] text-ink-secondary mt-5">
+                      {link.description}
+                    </p>
+                  </div>
+                </a>
+              </FadeUp>
+            ))}
+          </div>
+
+          {/* Social Links — 4-column desktop row, 2-column tablet, 1-column mobile */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            {SOCIAL_LINKS.filter((link) => !link.featured).map((link, idx) => (
+              <FadeUp key={link.id} delay={idx * 0.04} className="h-full">
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group h-full rounded-xl border border-hairline bg-black/70 backdrop-blur-[2px] hover:bg-surface-raised/85 hover:border-hairline-strong transition-[background-color,border-color] duration-150 p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-10 h-10 rounded-lg bg-surface-raised border border-hairline text-ink-secondary group-hover:text-ink transition-colors duration-150 flex items-center justify-center shrink-0 [&>svg]:w-[1.125rem] [&>svg]:h-[1.125rem]">
+                          {link.icon}
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="font-sans font-medium text-base text-ink">
+                            {link.label}
+                          </h3>
+                          <span className="block font-mono text-xs text-ink-muted break-words mt-1">
+                            {link.handle}
+                          </span>
+                        </div>
+                      </div>
+                      <span
+                        className="font-sans text-base text-ink-muted group-hover:text-ink transition-colors duration-150 shrink-0"
+                        aria-hidden="true"
+                      >
+                        ↗
+                      </span>
+                    </div>
+
+                    <p className="font-serif text-base leading-[1.6] text-ink-secondary mt-4">
                       {link.description}
                     </p>
                   </div>

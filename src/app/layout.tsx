@@ -3,6 +3,7 @@ import { Inter, Source_Serif_4, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { DeepSpaceField } from "@/components/layout/DeepSpaceField";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -39,9 +40,13 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${sourceSerif4.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-canvas text-ink font-serif antialiased">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-canvas text-ink font-serif antialiased"
+      >
+        <DeepSpaceField />
         <Header />
-        <main className="flex-1 w-full">{children}</main>
+        <main className="relative z-10 flex-1 w-full">{children}</main>
         <Footer />
       </body>
     </html>
