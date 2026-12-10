@@ -5,16 +5,15 @@
     </clipPath>
   </defs>
 
-  <!-- Warm charcoal tile -->
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1c1b19" />
+  <!-- Deep space engraving tile -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#080808" />
 
-  <!-- Subtle topographic contour echoes -->
-  <g clip-path="url(#tile)" fill="none" stroke="#ebe6dc" stroke-opacity="0.09" stroke-width="1.2">
-    <path d="M -8 18 C 10 8, 28 24, 52 10 C 60 5, 68 8, 74 12" />
-    <path d="M -6 52 C 12 42, 34 58, 56 44 C 62 40, 68 42, 72 46" />
+  <!-- Subtle tilted orbital ring echo -->
+  <g clip-path="url(#tile)" fill="none" stroke="#f2f0ea" stroke-opacity="0.14" stroke-width="1.2">
+    <ellipse cx="32" cy="34" rx="34" ry="11" transform="rotate(-24 32 34)" />
   </g>
 
-  <!-- Hairline editorial border -->
+  <!-- Hairline print border -->
   <rect
     x="2.75"
     y="2.75"
@@ -22,8 +21,8 @@
     height="58.5"
     rx="13.25"
     fill="none"
-    stroke="#ebe6dc"
-    stroke-opacity="0.16"
+    stroke="#f2f0ea"
+    stroke-opacity="0.18"
     stroke-width="1.5"
   />
 
@@ -32,12 +31,12 @@
     x="28"
     y="45"
     text-anchor="middle"
-    fill="#ebe6dc"
+    fill="#f2f0ea"
     font-family="Georgia, 'Times New Roman', serif"
     font-size="40"
     font-weight="500"
   >S</text>
 
-  <!-- Single botanical sage punctuation dot -->
-  <circle cx="46.5" cy="41.5" r="4.2" fill="#8fa88b" />
+  <!-- Crisp monochrome period dot -->
+  <circle cx="46.5" cy="41.5" r="3.8" fill="#f2f0ea" fill-opacity="0.72" />
 </svg>

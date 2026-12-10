@@ -190,33 +190,22 @@ function getSkyGlowColors(phase: SkyPhase): {
   switch (phase) {
     case "midday":
       return {
-        ambient: "rgba(116, 166, 220, 0.13)",
-        orbOuter: "rgba(246, 232, 178, 0.22)",
-        orbCore: "#f6ebc2",
+        ambient: "rgba(242, 240, 234, 0.08)",
+        orbOuter: "rgba(242, 240, 234, 0.18)",
+        orbCore: "#f2f0ea",
       };
     case "morning":
-      return {
-        ambient: "rgba(232, 196, 124, 0.11)",
-        orbOuter: "rgba(244, 212, 134, 0.24)",
-        orbCore: "#f5dc93",
-      };
     case "golden":
       return {
-        ambient: "rgba(226, 172, 106, 0.13)",
-        orbOuter: "rgba(242, 198, 118, 0.26)",
-        orbCore: "#f3cc80",
-      };
-    case "dawn":
-      return {
-        ambient: "rgba(134, 152, 192, 0.10)",
-        orbOuter: "rgba(218, 224, 236, 0.17)",
-        orbCore: "#e6e2d8",
+        ambient: "rgba(242, 240, 234, 0.07)",
+        orbOuter: "rgba(242, 240, 234, 0.20)",
+        orbCore: "#f2f0ea",
       };
     default:
       return {
-        ambient: "rgba(96, 122, 168, 0.10)",
-        orbOuter: "rgba(206, 218, 236, 0.17)",
-        orbCore: "#e8e4da",
+        ambient: "rgba(242, 240, 234, 0.05)",
+        orbOuter: "rgba(242, 240, 234, 0.15)",
+        orbCore: "#f2f0ea",
       };
   }
 }
@@ -254,7 +243,7 @@ export function FooterColophon() {
 
   return (
     <>
-      {/* Full-Footer Celestial Sky Layer */}
+      {/* Full-Footer Monochrome Celestial Sky Layer */}
       {dhakaTime ? (
         <div
           className="absolute inset-0 pointer-events-none select-none overflow-hidden"
@@ -272,7 +261,7 @@ export function FooterColophon() {
               {NIGHT_STARS.map((star, idx) => (
                 <span
                   key={idx}
-                  className="absolute rounded-full bg-[#e8e4da] celestial-star"
+                  className="absolute rounded-full bg-ink celestial-star"
                   style={
                     {
                       left: `${star.x}%`,
@@ -350,7 +339,7 @@ export function FooterColophon() {
           <div className="lg:col-span-5 pt-6 border-t border-hairline lg:pt-0 lg:border-t-0 lg:text-right">
             <div className="inline-flex items-center gap-2 font-mono text-xs">
               <span
-                className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
+                className="w-1.5 h-1.5 rounded-full bg-ink shrink-0"
                 aria-hidden="true"
               />
               <span className="text-ink tabular-nums">

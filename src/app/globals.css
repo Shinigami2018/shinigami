@@ -1,32 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dimmer warm charcoal surfaces — dark without pure black */
-  --color-canvas: #1c1b19;
-  --color-surface: #242320;
-  --color-surface-raised: #2c2a26;
-  --color-surface-hover: #32302b;
-  --color-surface-deep: #171614;
+  /* Pure monochrome engraving surfaces */
+  --color-canvas: #080808;
+  --color-surface: #111110;
+  --color-surface-raised: #181816;
+  --color-surface-hover: #21211e;
+  --color-surface-deep: #040404;
 
-  /* Soft warm parchment inks — zero glare */
-  --color-ink: #ebe6dc;
-  --color-ink-secondary: #c2bbb0;
-  --color-ink-muted: #9e978c;
+  /* Warm parchment monochrome inks */
+  --color-ink: #f2f0ea;
+  --color-ink-secondary: #b5b2ab;
+  --color-ink-muted: #807d77;
 
-  /* Single restrained accent — botanical sage moss */
-  --color-accent: #8fa88b;
-  --color-accent-hover: #a5bca1;
-  --color-accent-tint: rgba(143, 168, 139, 0.13);
+  /* Monochrome highlight — zero chromatic accent */
+  --color-accent: #f2f0ea;
+  --color-accent-hover: #ffffff;
+  --color-accent-tint: rgba(242, 240, 234, 0.08);
 
-  /* Quiet architectural hairlines */
-  --color-hairline: rgba(235, 230, 220, 0.10);
-  --color-hairline-strong: rgba(235, 230, 220, 0.18);
+  /* Crisp print hairlines */
+  --color-hairline: rgba(242, 240, 234, 0.10);
+  --color-hairline-strong: rgba(242, 240, 234, 0.22);
 }
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-source-serif-4), Georgia, Cambria, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --header-h: 98px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-h: 65px;
+  }
 }
 
 html {
@@ -51,17 +61,17 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-accent-tint);
+  background-color: rgba(242, 240, 234, 0.2);
   color: var(--color-ink);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
 
-/* Quiet editorial scrollbar */
+/* Quiet monochrome scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }

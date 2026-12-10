@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { HeroText } from "@/components/home/HeroText";
+import { HeroPlanet } from "@/components/home/HeroPlanet";
 import { FadeUp } from "@/components/motion/FadeUp";
-import { DynamicBackground } from "@/components/layout/DynamicBackground";
 import aboutMePhoto from "../../public/about_me.jpg";
 
 const EMAIL_HREF =
@@ -224,7 +223,13 @@ const SOCIAL_LINKS = [
       "Open-source projects, systems code, robotics tooling, and late-night experiments.",
     href: "https://github.com/Shinigami2018",
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path
           fillRule="evenodd"
           clipRule="evenodd"
@@ -241,7 +246,13 @@ const SOCIAL_LINKS = [
       "Occasional gaming videos, cinematography, short films, and just about anything I can capture with a camera.",
     href: "https://www.youtube.com/@samonhunt2018",
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
       </svg>
     ),
@@ -254,7 +265,13 @@ const SOCIAL_LINKS = [
       "Engineering background, club leadership, competitions, and milestones.",
     href: "https://www.linkedin.com/in/sameen-abrar",
     icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.4 9.74v-8.37H5.06v8.37h2.8z" />
       </svg>
     ),
@@ -319,12 +336,20 @@ const SOCIAL_LINKS = [
 export default function Home() {
   return (
     <div id="top" className="w-full">
-      {/* Hero Section — Warm Charcoal Canvas */}
-      <section className="relative overflow-hidden w-full bg-canvas py-16 sm:py-24 lg:py-32">
-        <DynamicBackground variant="hero" seed={1} />
-        <div className="relative z-10 max-w-[1160px] mx-auto px-6 sm:px-8">
-          <FadeUp>
-            <div className="font-mono text-xs text-ink-muted mb-6 flex flex-col sm:flex-row sm:items-center gap-y-1 sm:gap-x-2">
+      {/* Hero Section — Monochrome Stippled Asteroid Belt Planet */}
+      <HeroPlanet>
+        {/* Reading scrim: bottom-up on mobile (below the planet), left-column on desktop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#080808_0%,rgba(8,8,8,0.92)_46%,rgba(8,8,8,0.45)_64%,transparent_78%)] md:bg-[radial-gradient(ellipse_62%_82%_at_22%_50%,rgba(8,8,8,0.78)_0%,rgba(8,8,8,0.34)_56%,transparent_100%)]"
+        />
+
+        <div className="pointer-events-none relative h-full max-w-[1160px] mx-auto px-6 sm:px-8 pt-[clamp(196px,26svh,260px)] pb-5 md:py-14 flex flex-col justify-between">
+          <div className="md:my-auto max-w-xl">
+            <div
+              data-shatter
+              className="w-fit font-mono text-xs text-ink-muted mb-4 md:mb-6 flex flex-col sm:flex-row sm:items-center gap-y-1 sm:gap-x-2"
+            >
               <span className="text-ink-secondary sm:text-ink-muted">
                 Sameen Abrar
               </span>
@@ -337,25 +362,28 @@ export default function Home() {
               <span>Based in Dhaka, building worldwide</span>
             </div>
 
-            <h1 className="font-sans font-semibold text-[clamp(2.25rem,5.2vw,4.5rem)] leading-[1.06] tracking-[-0.025em] text-ink max-w-4xl">
+            <h1
+              data-shatter
+              className="w-fit font-sans font-semibold text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.06] tracking-[-0.025em] text-ink"
+            >
               Building with curiosity
             </h1>
 
-            <p className="mt-4 font-serif font-normal text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.3] text-ink/90 max-w-3xl">
+            <p className="mt-3 md:mt-4 font-serif font-normal text-[clamp(1.25rem,2.3vw,1.75rem)] leading-[1.32] text-ink-secondary max-w-lg">
               Studying computer science at MIST, and working toward a future in{" "}
-              <span className="text-accent">cybersecurity</span>
+              <span className="text-ink">cybersecurity</span>
             </p>
 
-            <p className="mt-6 max-w-xl font-serif text-lg leading-[1.6] text-ink-secondary">
+            <p className="mt-4 md:mt-6 max-w-md font-serif text-base sm:text-lg leading-[1.6] text-ink-secondary">
               Between software engineering, open-source intelligence, and Mars
               rover robotics, I enjoy making thoughtful work where craft,
               systems thinking, and security meet.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="pointer-events-auto mt-6 md:mt-8 flex flex-wrap items-center gap-4 w-fit">
               <a
                 href="#about"
-                className="inline-flex items-center justify-center h-11 rounded-lg bg-ink text-canvas font-sans text-sm font-medium px-5 hover:bg-accent active:scale-[0.98] transition-[background-color,color,transform] duration-150"
+                className="inline-flex items-center justify-center h-11 rounded-lg bg-ink text-canvas font-sans text-sm font-medium px-5 hover:bg-ink/85 active:scale-[0.98] transition-[background-color,color,transform] duration-150"
               >
                 Read my story
               </a>
@@ -363,23 +391,20 @@ export default function Home() {
                 href={EMAIL_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center h-11 rounded-lg bg-surface border border-hairline-strong shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-ink font-sans text-sm font-medium px-5 hover:border-accent hover:text-accent active:scale-[0.98] transition-[border-color,color,transform] duration-150"
+                className="inline-flex items-center justify-center h-11 rounded-lg bg-surface/90 border border-hairline-strong shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-ink font-sans text-sm font-medium px-5 hover:border-ink hover:bg-surface-raised active:scale-[0.98] transition-[background-color,border-color,color,transform] duration-150"
               >
                 Write an email
               </a>
             </div>
+          </div>
 
-            <div className="mt-12 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 max-w-2xl">
-              <span className="font-mono text-xs text-ink-muted shrink-0">
-                Currently exploring
-              </span>
-              <HeroText />
-            </div>
-          </FadeUp>
+          <div className="font-mono text-xs text-ink-muted">
+            Drag a rock or fling the belt
+          </div>
         </div>
-      </section>
+      </HeroPlanet>
 
-      {/* About Section — Elevated Warm Stone Band */}
+      {/* About Section — Monochrome Engraving Surface */}
       <section
         id="about"
         className="w-full bg-surface border-y border-hairline scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-28"
@@ -387,14 +412,13 @@ export default function Home() {
         <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <FadeUp className="lg:col-span-4 lg:sticky lg:top-24 w-full">
-              <div className="max-w-[340px] lg:max-w-none w-full aspect-square relative overflow-hidden rounded-xl border border-hairline bg-surface-raised">
+              <div className="group max-w-[340px] lg:max-w-none w-full aspect-square relative overflow-hidden rounded-xl border border-hairline bg-surface-raised">
                 <Image
                   src={aboutMePhoto}
                   alt="Sameen Abrar"
                   fill
-                  priority
                   sizes="(max-width: 1024px) 340px, 360px"
-                  className="object-cover"
+                  className="object-cover grayscale contrast-[1.04] group-hover:grayscale-0 group-hover:contrast-100 transition-[filter] duration-500"
                 />
               </div>
               <div className="mt-4">
@@ -468,7 +492,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Education Section — Deeper Warm Stone Band, Editorial Ledger */}
+      {/* Education Section — Deep Space Engraving Ledger */}
       <section
         id="education"
         className="w-full bg-surface-deep scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-28"
@@ -527,13 +551,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Elsewhere / Connect Section — Warm Charcoal Canvas */}
+      {/* Elsewhere / Connect Section — Calm Monochrome Canvas */}
       <section
         id="links"
-        className="relative overflow-hidden w-full bg-canvas border-t border-hairline scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-28"
+        className="w-full bg-canvas border-t border-hairline scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-28"
       >
-        <DynamicBackground variant="elsewhere" seed={2} />
-        <div className="relative z-10 max-w-[1160px] mx-auto px-6 sm:px-8">
+        <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
           <FadeUp>
             <div className="mb-12 max-w-2xl">
               <div className="font-mono text-xs text-ink-muted mb-3">
@@ -564,7 +587,7 @@ export default function Home() {
                 href={EMAIL_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 h-11 rounded-lg bg-ink text-canvas font-sans text-sm font-medium px-5 hover:bg-accent active:scale-[0.98] transition-[background-color,color,transform] duration-150 shrink-0 self-start lg:self-center"
+                className="inline-flex items-center justify-center gap-2 h-11 rounded-lg bg-ink text-canvas font-sans text-sm font-medium px-5 hover:bg-ink/85 active:scale-[0.98] transition-[background-color,color,transform] duration-150 shrink-0 self-start lg:self-center"
               >
                 <span>Write an email</span>
                 <span aria-hidden="true">↗</span>
@@ -584,7 +607,7 @@ export default function Home() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group h-full rounded-xl border border-hairline bg-surface hover:bg-surface-raised transition-colors duration-150 p-6 flex flex-col justify-between"
+                  className="group h-full rounded-xl border border-hairline bg-surface hover:bg-surface-raised hover:border-hairline-strong transition-[background-color,border-color] duration-150 p-6 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4">
@@ -593,7 +616,7 @@ export default function Home() {
                           {link.icon}
                         </span>
                         <div className="min-w-0">
-                          <h3 className="font-sans font-medium text-base text-ink group-hover:text-accent transition-colors duration-150">
+                          <h3 className="font-sans font-medium text-base text-ink">
                             {link.label}
                           </h3>
                           <span className="block font-mono text-xs text-ink-muted break-words mt-1">
@@ -602,7 +625,7 @@ export default function Home() {
                         </div>
                       </div>
                       <span
-                        className="font-sans text-base text-ink-muted group-hover:text-accent transition-colors duration-150 shrink-0"
+                        className="font-sans text-base text-ink-muted group-hover:text-ink transition-colors duration-150 shrink-0"
                         aria-hidden="true"
                       >
                         ↗
