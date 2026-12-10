@@ -20,7 +20,7 @@ const FOCUS_AREAS = [
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -51,7 +51,7 @@ const FOCUS_AREAS = [
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -86,7 +86,7 @@ const FOCUS_AREAS = [
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -126,7 +126,7 @@ const FOCUS_AREAS = [
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -161,7 +161,7 @@ const FOCUS_AREAS = [
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.75"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -224,7 +224,7 @@ const SOCIAL_LINKS = [
       "Open-source projects, systems code, robotics tooling, and late-night experiments.",
     href: "https://github.com/Shinigami2018",
     icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path
           fillRule="evenodd"
           clipRule="evenodd"
@@ -241,7 +241,7 @@ const SOCIAL_LINKS = [
       "Occasional gaming videos, cinematography, short films, and just about anything I can capture with a camera.",
     href: "https://www.youtube.com/@samonhunt2018",
     icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
       </svg>
     ),
@@ -254,7 +254,7 @@ const SOCIAL_LINKS = [
       "Engineering background, club leadership, competitions, and milestones.",
     href: "https://www.linkedin.com/in/sameen-abrar",
     icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.64 1.64 0 1 0 0-3.28 1.64 1.64 0 0 0 0 3.28m1.4 9.74v-8.37H5.06v8.37h2.8z" />
       </svg>
     ),
@@ -268,14 +268,15 @@ const SOCIAL_LINKS = [
     href: "https://www.instagram.com/apurbo2018/",
     icon: (
       <svg
-        width="20"
-        height="20"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.9"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        aria-hidden="true"
       >
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -298,14 +299,15 @@ const SOCIAL_LINKS = [
     href: STORIES_HREF,
     icon: (
       <svg
-        width="20"
-        height="20"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        aria-hidden="true"
       >
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
@@ -318,17 +320,13 @@ export default function Home() {
   return (
     <div id="top" className="w-full">
       {/* Hero Section — Warm Charcoal Canvas */}
-      <section className="relative overflow-hidden w-full bg-canvas py-12 sm:py-24 lg:py-32">
+      <section className="relative overflow-hidden w-full bg-canvas py-16 sm:py-24 lg:py-32">
         <DynamicBackground variant="hero" seed={1} />
-        <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8">
+        <div className="relative z-10 max-w-[1160px] mx-auto px-6 sm:px-8">
           <FadeUp>
-            <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.08em] text-ink-muted mb-5 sm:mb-6 flex flex-col sm:flex-row sm:items-center gap-y-1 sm:gap-x-2.5">
-              <span className="inline-flex items-center gap-2 text-ink/85 sm:text-ink-muted">
-                <span
-                  className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
-                  aria-hidden="true"
-                />
-                <span>Sameen Abrar</span>
+            <div className="font-mono text-xs text-ink-muted mb-6 flex flex-col sm:flex-row sm:items-center gap-y-1 sm:gap-x-2">
+              <span className="text-ink-secondary sm:text-ink-muted">
+                Sameen Abrar
               </span>
               <span
                 className="hidden sm:inline text-ink-muted/60"
@@ -336,30 +334,28 @@ export default function Home() {
               >
                 ·
               </span>
-              <span className="pl-3.5 sm:pl-0">
-                Based in Dhaka, building worldwide
-              </span>
+              <span>Based in Dhaka, building worldwide</span>
             </div>
 
-            <h1 className="font-sans font-semibold text-[clamp(2.35rem,5.2vw,4.5rem)] leading-[1.06] tracking-[-0.025em] text-ink max-w-4xl">
-              Building with curiosity.
+            <h1 className="font-sans font-semibold text-[clamp(2.25rem,5.2vw,4.5rem)] leading-[1.06] tracking-[-0.025em] text-ink max-w-4xl">
+              Building with curiosity
             </h1>
 
-            <p className="mt-4 sm:mt-5 font-serif font-normal text-[clamp(1.4rem,2.6vw,2.125rem)] leading-[1.32] tracking-[-0.01em] text-ink/90 max-w-3xl">
+            <p className="mt-4 font-serif font-normal text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.3] text-ink/90 max-w-3xl">
               Studying computer science at MIST, and working toward a future in{" "}
-              <em className="italic text-accent">cybersecurity</em>.
+              <span className="text-accent">cybersecurity</span>
             </p>
 
-            <p className="mt-6 sm:mt-7 max-w-2xl font-serif text-[18px] sm:text-[19px] leading-[1.65] text-ink-secondary">
+            <p className="mt-6 max-w-xl font-serif text-lg leading-[1.6] text-ink-secondary">
               Between software engineering, open-source intelligence, and Mars
               rover robotics, I enjoy making thoughtful work where craft,
               systems thinking, and security meet.
             </p>
 
-            <div className="mt-8 sm:mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#about"
-                className="inline-flex items-center justify-center rounded-full bg-ink text-canvas font-sans text-sm font-medium px-6 py-2.5 hover:bg-accent transition-colors"
+                className="inline-flex items-center justify-center h-11 rounded-lg bg-ink text-canvas font-sans text-sm font-medium px-5 hover:bg-accent active:scale-[0.98] transition-[background-color,color,transform] duration-150"
               >
                 Read my story
               </a>
@@ -367,14 +363,14 @@ export default function Home() {
                 href={EMAIL_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full border border-hairline-strong text-ink font-sans text-sm font-medium px-6 py-2.5 hover:border-accent hover:text-accent transition-colors"
+                className="inline-flex items-center justify-center h-11 rounded-lg bg-surface border border-hairline-strong shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] text-ink font-sans text-sm font-medium px-5 hover:border-accent hover:text-accent active:scale-[0.98] transition-[border-color,color,transform] duration-150"
               >
                 Write an email
               </a>
             </div>
 
-            <div className="mt-12 sm:mt-14 pt-7 border-t border-hairline flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted shrink-0">
+            <div className="mt-12 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 max-w-2xl">
+              <span className="font-mono text-xs text-ink-muted shrink-0">
                 Currently exploring
               </span>
               <HeroText />
@@ -383,21 +379,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About Section — Elevated Warm Stone Band, Single Accent Color Only */}
+      {/* About Section — Elevated Warm Stone Band */}
       <section
         id="about"
         className="w-full bg-surface border-y border-hairline scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-28"
       >
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <FadeUp className="lg:col-span-4 lg:sticky lg:top-24 w-full">
-              <div className="max-w-[340px] lg:max-w-none w-full aspect-square relative overflow-hidden rounded-2xl border border-hairline bg-surface-raised">
+              <div className="max-w-[340px] lg:max-w-none w-full aspect-square relative overflow-hidden rounded-xl border border-hairline bg-surface-raised">
                 <Image
                   src={aboutMePhoto}
                   alt="Sameen Abrar"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 280px, 360px"
+                  sizes="(max-width: 1024px) 340px, 360px"
                   className="object-cover"
                 />
               </div>
@@ -405,7 +401,7 @@ export default function Home() {
                 <div className="font-serif font-medium text-base text-ink">
                   Sameen Abrar
                 </div>
-                <p className="font-serif italic text-sm text-ink-muted mt-0.5">
+                <p className="font-sans text-sm text-ink-muted mt-1">
                   Student, builder, and security researcher · MIST
                 </p>
               </div>
@@ -413,17 +409,13 @@ export default function Home() {
 
             <div className="lg:col-span-8 flex flex-col">
               <FadeUp>
-                <div className="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-4 flex items-center gap-2.5">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>About</span>
+                <div className="font-mono text-xs text-ink-muted mb-3">
+                  About
                 </div>
-                <h2 className="font-serif font-medium text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.15] text-ink mb-5">
-                  Curious first — drawn to how systems work, break, and endure.
+                <h2 className="font-serif font-medium text-[clamp(2rem,3.6vw,3rem)] leading-[1.15] tracking-[-0.015em] text-ink mb-4">
+                  Curious first — drawn to how systems work, break, and endure
                 </h2>
-                <p className="font-serif text-[19px] leading-[1.65] text-ink-secondary mb-12 max-w-2xl">
+                <p className="font-serif text-lg leading-[1.6] text-ink-secondary mb-12 max-w-2xl">
                   I came to computer science out of a habit of making things —
                   stories, films, and machines alike. Today that curiosity
                   stretches across five areas, with cybersecurity at the center
@@ -440,28 +432,28 @@ export default function Home() {
                       area.featured ? "sm:col-span-2 h-full" : "h-full"
                     }
                   >
-                    <article className="h-full rounded-xl border border-hairline bg-surface-raised p-7 flex flex-col justify-between">
+                    <article className="h-full rounded-xl border border-hairline bg-surface-raised p-6 flex flex-col justify-between">
                       <div>
-                        <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-hairline">
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <span className="text-accent shrink-0">
+                        <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-hairline">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="text-ink-muted shrink-0">
                               {area.icon}
                             </span>
-                            <h3 className="font-sans font-semibold text-base tracking-[-0.01em] text-ink">
+                            <h3 className="font-sans font-medium text-base text-ink">
                               {area.title}
                             </h3>
                           </div>
-                          <span className="font-mono text-xs tracking-[0.06em] text-accent shrink-0">
+                          <span className="font-mono text-xs text-ink-muted tabular-nums shrink-0">
                             {area.index}
                           </span>
                         </div>
-                        <p className="font-serif text-[18px] leading-[1.6] text-ink-secondary">
+                        <p className="font-serif text-base sm:text-lg leading-[1.6] text-ink-secondary">
                           {area.body}
                         </p>
                       </div>
 
                       {area.tagline ? (
-                        <div className="mt-5 pt-4 border-t border-hairline">
+                        <div className="mt-6 pt-4 border-t border-hairline">
                           <span className="font-serif italic text-sm text-ink-muted">
                             {area.tagline}
                           </span>
@@ -481,22 +473,18 @@ export default function Home() {
         id="education"
         className="w-full bg-surface-deep scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-28"
       >
-        <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
+        <div className="max-w-[1160px] mx-auto px-6 sm:px-8">
           <FadeUp>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
               <div>
-                <div className="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-3 flex items-center gap-2.5">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>Education</span>
+                <div className="font-mono text-xs text-ink-muted mb-3">
+                  Education
                 </div>
-                <h2 className="font-serif font-medium text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.15] text-ink">
+                <h2 className="font-serif font-medium text-[clamp(2rem,3.6vw,3rem)] leading-[1.15] tracking-[-0.015em] text-ink">
                   Academic foundations
                 </h2>
               </div>
-              <p className="font-serif italic text-base text-ink-muted">
+              <p className="font-sans text-sm text-ink-muted">
                 Dhaka &amp; Pabna, Bangladesh
               </p>
             </div>
@@ -505,12 +493,12 @@ export default function Home() {
           <div className="border-t border-b border-hairline divide-y divide-hairline">
             {EDUCATION_RECORDS.map((item, idx) => (
               <FadeUp key={item.period} delay={idx * 0.05}>
-                <article className="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center">
-                  <div className="md:col-span-3 flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
-                    <span className="font-mono text-xs uppercase tracking-[0.06em] text-ink">
+                <article className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start md:items-center">
+                  <div className="md:col-span-3 flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start gap-1">
+                    <span className="font-mono text-xs text-ink tabular-nums">
                       {item.period}
                     </span>
-                    <span className="font-mono text-xs tracking-[0.04em] text-ink-muted">
+                    <span className="font-mono text-xs text-ink-muted">
                       {item.level}
                     </span>
                   </div>
@@ -519,16 +507,16 @@ export default function Home() {
                     <h3 className="font-serif font-medium text-2xl leading-snug text-ink">
                       {item.institution}
                     </h3>
-                    <p className="font-serif text-[18px] leading-[1.55] text-ink-secondary mt-1">
+                    <p className="font-serif text-lg leading-[1.55] text-ink-secondary mt-1">
                       {item.program}
                     </p>
-                    <p className="font-mono text-xs tracking-[0.04em] text-ink-muted mt-2">
+                    <p className="font-mono text-xs text-ink-muted mt-2">
                       {item.location}
                     </p>
                   </div>
 
                   <div className="md:col-span-3 md:flex md:justify-end pt-2 md:pt-0">
-                    <span className="inline-flex items-center rounded-full bg-accent-tint border border-hairline px-4 py-1.5 font-mono text-xs tracking-[0.04em] text-accent">
+                    <span className="font-mono text-xs text-ink-secondary tabular-nums">
                       {item.merit}
                     </span>
                   </div>
@@ -545,34 +533,30 @@ export default function Home() {
         className="relative overflow-hidden w-full bg-canvas border-t border-hairline scroll-mt-28 sm:scroll-mt-20 py-24 lg:py-28"
       >
         <DynamicBackground variant="elsewhere" seed={2} />
-        <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8">
+        <div className="relative z-10 max-w-[1160px] mx-auto px-6 sm:px-8">
           <FadeUp>
             <div className="mb-12 max-w-2xl">
-              <div className="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-3 flex items-center gap-2.5">
-                <span
-                  className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
-                  aria-hidden="true"
-                />
-                <span>Elsewhere</span>
+              <div className="font-mono text-xs text-ink-muted mb-3">
+                Elsewhere
               </div>
-              <h2 className="font-serif font-medium text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.15] text-ink">
-                Find my work around the web, or start a conversation.
+              <h2 className="font-serif font-medium text-[clamp(2rem,3.6vw,3rem)] leading-[1.15] tracking-[-0.015em] text-ink">
+                Find my work around the web, or start a conversation
               </h2>
             </div>
           </FadeUp>
 
           {/* Direct Email Invitation */}
           <FadeUp>
-            <div className="rounded-2xl border border-hairline bg-surface p-7 sm:p-10 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+            <div className="rounded-xl border border-hairline bg-surface p-6 sm:p-8 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="max-w-xl">
-                <div className="font-mono text-xs uppercase tracking-[0.08em] text-accent mb-2.5">
+                <div className="font-mono text-xs text-ink-muted mb-2">
                   Direct note
                 </div>
                 <p className="font-serif text-xl sm:text-2xl leading-snug text-ink">
                   Always glad to talk about cybersecurity, creative side
                   projects, robotics, speaking, or collaborations.
                 </p>
-                <p className="font-mono text-xs tracking-[0.04em] text-ink-muted mt-3 break-words">
+                <p className="font-mono text-xs text-ink-muted mt-3 break-words">
                   sameenabrar121@gmail.com
                 </p>
               </div>
@@ -580,7 +564,7 @@ export default function Home() {
                 href={EMAIL_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-canvas font-sans text-sm font-medium px-6 py-3 hover:bg-accent transition-colors shrink-0 self-start lg:self-center"
+                className="inline-flex items-center justify-center gap-2 h-11 rounded-lg bg-ink text-canvas font-sans text-sm font-medium px-5 hover:bg-accent active:scale-[0.98] transition-[background-color,color,transform] duration-150 shrink-0 self-start lg:self-center"
               >
                 <span>Write an email</span>
                 <span aria-hidden="true">↗</span>
@@ -600,32 +584,32 @@ export default function Home() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group h-full rounded-xl border border-hairline bg-surface hover:bg-surface-raised transition-colors p-7 flex flex-col justify-between"
+                  className="group h-full rounded-xl border border-hairline bg-surface hover:bg-surface-raised transition-colors duration-150 p-6 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-4">
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <span className="w-10 h-10 rounded-lg bg-surface-raised border border-hairline text-accent flex items-center justify-center shrink-0">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-10 h-10 rounded-lg bg-surface-raised border border-hairline text-ink-secondary group-hover:text-ink transition-colors duration-150 flex items-center justify-center shrink-0">
                           {link.icon}
                         </span>
                         <div className="min-w-0">
-                          <h3 className="font-sans font-semibold text-lg tracking-[-0.01em] text-ink group-hover:text-accent transition-colors">
+                          <h3 className="font-sans font-medium text-base text-ink group-hover:text-accent transition-colors duration-150">
                             {link.label}
                           </h3>
-                          <span className="block font-mono text-xs tracking-[0.04em] text-ink-muted break-words">
+                          <span className="block font-mono text-xs text-ink-muted break-words mt-1">
                             {link.handle}
                           </span>
                         </div>
                       </div>
                       <span
-                        className="font-sans text-base text-ink-muted group-hover:text-accent transition-colors shrink-0"
+                        className="font-sans text-base text-ink-muted group-hover:text-accent transition-colors duration-150 shrink-0"
                         aria-hidden="true"
                       >
                         ↗
                       </span>
                     </div>
 
-                    <p className="font-serif text-[18px] leading-[1.6] text-ink-secondary mt-5">
+                    <p className="font-serif text-base sm:text-lg leading-[1.6] text-ink-secondary mt-4">
                       {link.description}
                     </p>
                   </div>

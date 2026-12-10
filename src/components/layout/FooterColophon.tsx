@@ -326,24 +326,20 @@ export function FooterColophon() {
       ) : null}
 
       {/* Foreground Colophon Content */}
-      <div className="relative z-10 max-w-[1160px] mx-auto px-5 sm:px-8 pt-10 sm:pt-11 pb-8 sm:pb-9">
+      <div className="relative z-10 max-w-[1160px] mx-auto px-6 sm:px-8 pt-10 sm:pt-12 pb-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start pb-6 border-b border-hairline">
           <div className="lg:col-span-7 min-w-0">
-            <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted inline-flex items-center gap-2 mb-2.5">
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
-                aria-hidden="true"
-              />
-              <span>From my notebook</span>
+            <div className="font-mono text-xs text-ink-muted mb-2">
+              From my notebook
             </div>
 
-            <div className="min-h-[64px] sm:min-h-[52px]">
+            <div className="min-h-14 sm:min-h-12">
               {currentLine ? (
                 <div>
-                  <blockquote className="font-serif italic text-base sm:text-[17px] leading-snug text-ink">
+                  <blockquote className="font-serif italic text-base leading-snug text-ink">
                     “{currentLine.quote}”
                   </blockquote>
-                  <div className="font-mono text-[11px] tracking-[0.04em] text-accent mt-1.5">
+                  <div className="font-mono text-xs text-ink-muted mt-2">
                     — {currentLine.story}, Sameen Abrar
                   </div>
                 </div>
@@ -351,8 +347,8 @@ export function FooterColophon() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 pt-5 border-t border-hairline lg:pt-0 lg:border-t-0 lg:text-right">
-            <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.06em]">
+          <div className="lg:col-span-5 pt-6 border-t border-hairline lg:pt-0 lg:border-t-0 lg:text-right">
+            <div className="inline-flex items-center gap-2 font-mono text-xs">
               <span
                 className="w-1.5 h-1.5 rounded-full bg-accent shrink-0"
                 aria-hidden="true"
@@ -360,9 +356,9 @@ export function FooterColophon() {
               <span className="text-ink tabular-nums">
                 {dhakaTime ? dhakaTime.formattedTime : "--:-- --"}
               </span>
-              <span className="text-ink-muted uppercase">Dhaka · UTC+6</span>
+              <span className="text-ink-muted">Dhaka · UTC+6</span>
             </div>
-            <p className="font-serif italic text-sm leading-relaxed text-ink-secondary mt-1.5 max-w-xs lg:ml-auto">
+            <p className="font-sans text-sm leading-relaxed text-ink-secondary mt-2 max-w-xs lg:ml-auto">
               {dhakaTime
                 ? dhakaTime.moodLine
                 : "Writing, building, and tinkering from Dhaka."}
@@ -370,12 +366,12 @@ export function FooterColophon() {
           </div>
         </div>
 
-        <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span className="font-mono text-xs tracking-[0.04em] text-ink-muted">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span className="font-mono text-xs text-ink-muted tabular-nums">
             © 2026 Sameen Abrar
           </span>
-          <span className="font-serif italic text-xs sm:text-sm text-ink-muted">
-            Thanks for reading all the way down.
+          <span className="font-sans text-xs text-ink-muted">
+            Thanks for reading all the way down
           </span>
         </div>
       </div>

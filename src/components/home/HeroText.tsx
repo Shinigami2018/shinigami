@@ -10,6 +10,8 @@ const facets = [
   "Autonomous systems & space robotics",
 ];
 
+const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export function HeroText() {
   const [index, setIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
@@ -24,23 +26,23 @@ export function HeroText() {
 
   return (
     <span
-      className="inline-flex items-center font-serif italic text-base sm:text-lg text-ink min-h-[1.6em]"
+      className="inline-flex items-center font-serif text-base text-ink min-h-6"
       aria-live="polite"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={facets[index]}
           initial={
-            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }
+            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }
           }
           animate={{ opacity: 1, y: 0 }}
           exit={
-            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }
+            prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }
           }
           transition={
             prefersReducedMotion
               ? { duration: 0 }
-              : { duration: 0.25, ease: "easeOut" }
+              : { duration: 0.24, ease: EASE_OUT_EXPO }
           }
         >
           {facets[index]}
