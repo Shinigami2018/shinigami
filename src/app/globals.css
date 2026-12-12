@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  /* Dimmer warm charcoal surfaces — dark without pure black */
-  --color-canvas: #1c1b19;
-  --color-surface: #242320;
-  --color-surface-raised: #2c2a26;
-  --color-surface-hover: #32302b;
-  --color-surface-deep: #171614;
+  /* Pure black space void + whisper-subtle floating card surfaces */
+  --color-canvas: #000000;
+  --color-surface: #060606;
+  --color-surface-raised: #0b0b0b;
+  --color-surface-hover: #131312;
+  --color-surface-deep: #000000;
 
-  /* Soft warm parchment inks — zero glare */
-  --color-ink: #ebe6dc;
-  --color-ink-secondary: #c2bbb0;
-  --color-ink-muted: #9e978c;
+  /* Warm parchment monochrome inks */
+  --color-ink: #f2f0ea;
+  --color-ink-secondary: #b5b2ab;
+  --color-ink-muted: #807d77;
 
-  /* Single restrained accent — botanical sage moss */
-  --color-accent: #8fa88b;
-  --color-accent-hover: #a5bca1;
-  --color-accent-tint: rgba(143, 168, 139, 0.13);
+  /* Monochrome highlight — zero chromatic accent */
+  --color-accent: #f2f0ea;
+  --color-accent-hover: #ffffff;
+  --color-accent-tint: rgba(242, 240, 234, 0.08);
 
-  /* Quiet architectural hairlines */
-  --color-hairline: rgba(235, 230, 220, 0.10);
-  --color-hairline-strong: rgba(235, 230, 220, 0.18);
+  /* Crisp print hairlines */
+  --color-hairline: rgba(242, 240, 234, 0.11);
+  --color-hairline-strong: rgba(242, 240, 234, 0.24);
 }
 
 @theme inline {
@@ -29,10 +29,27 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+:root {
+  --header-h: 98px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-h: calc(4rem + 1px);
+  }
+}
+
 html {
   font-size: 100%;
   scroll-behavior: smooth;
   color-scheme: dark;
+}
+
+@media (min-width: 1024px) {
+  html {
+    /* Fluidly scales desktop to match 150% (24px root) at 1920px while keeping mobile untouched */
+    font-size: clamp(16px, 1.25vw, 25px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -45,23 +62,23 @@ body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: 19px;
+  font-size: 1.1875rem;
   line-height: 1.6;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: var(--color-accent-tint);
+  background-color: rgba(242, 240, 234, 0.2);
   color: var(--color-ink);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
 
-/* Quiet editorial scrollbar */
+/* Quiet monochrome scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -72,26 +89,4 @@ button:focus-visible {
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-surface-hover);
-}
-
-@keyframes star-twinkle {
-  0%,
-  100% {
-    opacity: 0.22;
-  }
-  50% {
-    opacity: 0.82;
-  }
-}
-
-.celestial-star {
-  animation: star-twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
-  animation-delay: var(--twinkle-delay, 0s);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .celestial-star {
-    animation: none;
-    opacity: 0.55;
-  }
 }

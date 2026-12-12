@@ -9,11 +9,11 @@ const CONTACT_HREF =
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-30 w-full bg-canvas border-b border-hairline">
-      <div className="max-w-[1160px] mx-auto px-6 sm:px-8 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 w-full bg-black/75 backdrop-blur-md">
+      <div className="max-w-[88rem] mx-auto px-6 sm:px-8 lg:px-10 xl:px-12 h-16 flex items-center justify-between gap-4">
         <a
           href="#top"
-          className="font-serif font-medium text-lg leading-none text-ink hover:text-accent transition-colors duration-150 shrink-0"
+          className="font-serif font-medium text-lg leading-none text-ink hover:opacity-80 transition-opacity duration-150 shrink-0"
         >
           Sameen Abrar
         </a>
@@ -38,7 +38,7 @@ export function Header() {
             href={CONTACT_HREF}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center h-9 rounded-lg bg-ink text-canvas font-sans text-sm font-medium px-4 hover:bg-accent active:scale-[0.98] transition-[background-color,color,transform] duration-150 shrink-0"
+            className="inline-flex items-center justify-center h-9 rounded-lg bg-ink text-canvas font-sans text-sm font-medium px-4 hover:bg-ink/85 active:scale-[0.98] transition-[background-color,color,transform] duration-150 shrink-0"
           >
             Say hello
           </a>
